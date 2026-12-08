@@ -34,6 +34,8 @@
     .eyebrow { color:var(--muted); font-size:.875rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
     .print-button { border:1px solid var(--line); border-radius:5px; background:var(--surface); color:var(--muted); padding:.3rem .65rem; font-size:.875rem; cursor:pointer; }
     .print-button:hover { background:var(--soft); }
+    .download-button { display:inline-flex; align-items:center; border:1px solid var(--accent); border-radius:5px; background:var(--accent); color:var(--bg); padding:.3rem .65rem; font-size:.875rem; font-weight:600; text-decoration:none; }
+    .download-button:hover { background:var(--soft); color:var(--accent); text-decoration:none; }
     h1 { font-size:clamp(2rem,4.5vw,2.55rem); line-height:1.2; letter-spacing:-.035em; margin-bottom:.35rem; }
     .affiliation { font-size:1.0625rem; }
     .intro { color:var(--muted); margin-top:.4rem; max-width:48rem; }
@@ -123,7 +125,8 @@
             <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
             <button type="button" data-language="ja" lang="ja" aria-label="日本語" aria-pressed="false">JA</button>
           </div>
-          <button class="print-button" type="button" id="print-cv" hidden data-ja="印刷 / PDF保存">Print / Save PDF</button>
+          <a class="download-button" href="assets/Ryotaro_Kawata_CV.pdf" download="Ryotaro_Kawata_CV.pdf" type="application/pdf" hreflang="en" data-ja="英語CVをダウンロード（1ページPDF）">Download CV (1-page PDF)</a>
+          <button class="print-button" type="button" id="print-cv" hidden data-ja="全項目を印刷">Print full CV</button>
         </div>
       </div>
       <h1 data-ja="川田 遼太郎">Ryotaro Kawata</h1>
@@ -221,7 +224,7 @@
           <li class="entry"><p class="date" data-ja="2024年">2024</p><div><h3 data-ja="2024年度統計関連学会連合大会 優秀報告賞">Good Presentation Awards, Japanese Joint Statistical Meeting</h3></div></li></ul>
       </section>
     </main>
-    <footer><span data-ja="川田 遼太郎">Ryotaro Kawata</span><span><span data-ja="更新日">Updated</span> <time datetime="2026-11-25" data-ja="2026年11月25日">November 25, 2026</time></span></footer>
+    <footer><span data-ja="川田 遼太郎">Ryotaro Kawata</span><span><span data-ja="更新日">Updated</span> <time datetime="2026-12-08" data-ja="2026年12月8日">December 8, 2026</time></span></footer>
   </div>
   <script>
     // English stays readable without JavaScript. Japanese translations live next
@@ -282,3 +285,4 @@
   </script>
 </body>
 </html>
+
