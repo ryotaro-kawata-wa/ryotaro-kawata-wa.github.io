@@ -146,9 +146,14 @@ def build(source: Path) -> bytes:
         degree = text(one(entry, ".//h3"))
         date = text(one(entry, './p[@class="date"]'))
         institution = text(one(entry, './div/p[not(@class)]'))
-        story.append(KeepTogether([
+        education_details = [
             row(f"<b>{escape(degree)}</b>", date), p(escape(institution), "small"),
-        ]))
+        ]
+        education_details.extend(
+            p(escape(text(note)), "small")
+            for note in entry.xpath('./div/p[@data-expected-graduation]')
+        )
+        story.append(KeepTogether(education_details))
         if index < len(education) - 1:
             story.append(Spacer(1, 3))
 
@@ -196,6 +201,7 @@ def build(source: Path) -> bytes:
     extracted = " ".join(reader.pages[0].extract_text().split())
     expected = [name] + [text(one(e, ".//h3")) for e in experiences + education + awards]
     expected += [text(one(paper, "./h3/a")) for paper in selected]
+    expected += [text(note) for note in root.xpath('//p[@data-expected-graduation]')]
     for phrase in expected:
         if phrase not in extracted:
             raise ValueError(f"The generated PDF is missing expected text: {phrase}")
